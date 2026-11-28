@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
 import { SystemProvider } from "@/components/system/system-provider";
 import { getVersionInfo } from "@/lib/version";
 import { Analytics } from "@vercel/analytics/next";
@@ -96,10 +97,11 @@ export default function RootLayout({
         >
           <Header appVersion={versionInfo.version} />
           <main className="flex-1 w-full">
-            <div className="mx-auto max-w-6xl py-8 sm:py-10 px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-7xl py-8 sm:py-10 px-4 sm:px-6 lg:px-8">
               {children}
             </div>
           </main>
+          <Footer appVersion={versionInfo.version} />
           <SystemProvider initialVersion={versionInfo.version} />
           <Toaster />
         </ThemeProvider>

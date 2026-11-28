@@ -94,27 +94,27 @@ export function GoldChart({
   });
 
   return (
-    <Card className="w-full border-2 border-slate-300 dark:border-slate-700 bg-card shadow-sm h-full flex flex-col justify-between overflow-hidden">
-      <CardHeader className="pb-4 border-b-2 border-slate-200 dark:border-slate-800">
+    <Card className="w-full border border-slate-300 dark:border-slate-700 bg-card shadow-sm h-full flex flex-col justify-between overflow-hidden">
+      <CardHeader className="pb-4 bg-[#0B1120] text-white border-b border-slate-800">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="p-1.5 rounded-lg bg-amber-500 text-slate-950">
                 <Coins className="w-4 h-4" />
               </span>
-              <CardTitle className="text-lg sm:text-xl font-extrabold text-foreground">
-                Simulator Harga Pecahan Emas (0.5g – 100g)
+              <CardTitle className="text-base sm:text-lg font-extrabold text-white">
+                Pemodelan Kurva Harga Efektif &amp; Pecahan Emas Batangan
               </CardTitle>
             </div>
-            <CardDescription className="text-xs font-medium text-muted-foreground">
+            <CardDescription className="text-xs text-slate-300">
               Simulasi &amp; Estimasi Referensi Internal — Bukan Daftar Harga Resmi PT Antam Tbk.
             </CardDescription>
           </div>
-          <div className="text-left sm:text-right shrink-0 rounded-xl bg-[#0B1120] text-white px-4 py-2.5 border border-slate-700">
-            <span className="text-[11px] font-bold text-amber-400 block">
-              Acuan 1 Gram Aktif
+          <div className="text-left sm:text-right shrink-0 rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400 block">
+              Parameter Acuan 1g
             </span>
-            <div className="text-xl font-extrabold font-mono text-white">
+            <div className="text-lg sm:text-xl font-extrabold font-mono text-white">
               {formatRupiah(effectiveRef1g)}
             </div>
           </div>
@@ -122,11 +122,14 @@ export function GoldChart({
       </CardHeader>
 
       <CardContent className="pt-5 space-y-5 flex-1">
-        {/* High-Contrast 1g Input + Preset Buttons */}
-        <div className="grid gap-4 sm:grid-cols-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-secondary/50 p-4">
+        {/* Parameter Input + 10g Institutional Benchmark */}
+        <div className="grid gap-4 sm:grid-cols-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-secondary/45 p-4">
           <div className="space-y-2">
-            <Label htmlFor="home-gold-ref-1g" className="text-xs font-extrabold text-foreground">
-              Ubah Harga Acuan 1 Gram (Rp)
+            <Label
+              htmlFor="home-gold-ref-1g"
+              className="text-xs font-bold uppercase tracking-wide text-foreground"
+            >
+              Parameter Harga Dasar 1 Gram (IDR)
             </Label>
             <Input
               id="home-gold-ref-1g"
@@ -136,7 +139,7 @@ export function GoldChart({
               onChange={(e) =>
                 setRefInputText(formatRibuanInput(e.target.value, false))
               }
-              className="auto-ribuan bg-card border-2 border-slate-300 dark:border-slate-600 h-11 font-mono text-base font-extrabold"
+              className="auto-ribuan bg-card border border-slate-300 dark:border-slate-600 h-10 font-mono text-sm font-bold"
               placeholder="2.725.000"
             />
             <div className="flex flex-wrap gap-1.5 pt-0.5">
@@ -151,7 +154,7 @@ export function GoldChart({
                     onClick={() =>
                       setRefInputText(formatRibuanInput(preset.value, true))
                     }
-                    className={`text-[11px] font-bold ${
+                    className={`text-[11px] font-mono font-semibold ${
                       active
                         ? "bg-[#0B1120] text-white dark:bg-amber-500 dark:text-slate-950"
                         : "border-slate-300 dark:border-slate-600 bg-card"
@@ -164,32 +167,35 @@ export function GoldChart({
             </div>
           </div>
 
-          <div className="rounded-xl bg-card border-2 border-emerald-600/40 p-3.5 flex flex-col justify-center space-y-1">
+          <div className="rounded-xl bg-card border border-emerald-600/40 p-3.5 flex flex-col justify-center space-y-1">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold text-muted-foreground">
-                Pecahan Favorit 10 Gram (+PPh)
+              <span className="text-[11px] font-mono uppercase tracking-wide text-muted-foreground">
+                Benchmark Pecahan 10g (+PPh 22)
               </span>
-              <Badge className="bg-emerald-600 text-white text-[10px] font-bold">
-                Lebih Hemat/gr
+              <Badge className="bg-emerald-600 text-white text-[10px] font-mono font-bold">
+                Efisiensi Optimal
               </Badge>
             </div>
-            <div className="text-xl font-extrabold font-mono text-foreground">
+            <div className="text-lg sm:text-xl font-extrabold font-mono text-foreground">
               {formatRupiah(tier10g.taxPrice)}
             </div>
-            <span className="text-xs text-emerald-700 dark:text-emerald-400 font-bold">
-              Est. Jual Kembali (Buyback): {formatRupiah(tier10g.buybackEstimate)}
+            <span className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold">
+              Indikasi Nilai Buyback: {formatRupiah(tier10g.buybackEstimate)}
             </span>
           </div>
         </div>
 
-        {/* Live Interactive Deterministic Price-per-Gram Curve Chart */}
+        {/* Deterministic Price-per-Gram Curve */}
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-1 text-xs">
-            <span className="font-extrabold text-foreground">
-              Grafik Harga per Gram: Makin Besar Gramasi, Makin Murah per Gramnya
+            <span className="font-bold text-foreground">
+              Kurva Biaya Efektif per Gram Berdasarkan Denominasi (0,5g – 100g)
+            </span>
+            <span className="text-muted-foreground font-mono text-[11px]">
+              Koefisien premi cetak menurun pada denominasi besar
             </span>
           </div>
-          <div className="h-[175px] w-full rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-card pt-3 pr-2">
+          <div className="h-[185px] w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-card pt-3 pr-2">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart
                 data={curveData}
@@ -197,8 +203,8 @@ export function GoldChart({
               >
                 <defs>
                   <linearGradient id="goldCurveFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#D97706" stopOpacity={0.38} />
-                    <stop offset="95%" stopColor="#D97706" stopOpacity={0.04} />
+                    <stop offset="5%" stopColor="#D97706" stopOpacity={0.35} />
+                    <stop offset="95%" stopColor="#D97706" stopOpacity={0.03} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid
@@ -210,7 +216,7 @@ export function GoldChart({
                   dataKey="tier"
                   stroke="var(--foreground)"
                   fontSize={11}
-                  fontWeight={700}
+                  fontWeight={600}
                   tickLine={false}
                   axisLine={false}
                 />
@@ -229,7 +235,7 @@ export function GoldChart({
                 <Tooltip
                   formatter={(val: unknown) => [
                     `${formatRupiah(Number(val))}/gram`,
-                    "Harga per Gram (+PPh)",
+                    "Harga Efektif (+PPh 22)",
                   ]}
                   contentStyle={{
                     backgroundColor: "var(--card)",
@@ -237,14 +243,14 @@ export function GoldChart({
                     color: "var(--foreground)",
                     borderRadius: "10px",
                     fontSize: "12px",
-                    fontWeight: 700,
+                    fontWeight: 600,
                   }}
                 />
                 <Area
                   type="monotone"
                   dataKey="perGram"
                   stroke="#D97706"
-                  strokeWidth={3}
+                  strokeWidth={2.5}
                   fillOpacity={1}
                   fill="url(#goldCurveFill)"
                 />
@@ -253,7 +259,7 @@ export function GoldChart({
           </div>
         </div>
 
-        {/* Crisp 6-Tier Grid */}
+        {/* 6-Tier Summary Matrix */}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
           {ANTAM_SUMMARY_TIERS.map((tier) => {
             const pricing = calculateAntamTierPricing(
@@ -267,29 +273,29 @@ export function GoldChart({
             return (
               <div
                 key={tier.label}
-                className="rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-card hover:border-amber-500 transition-colors p-3 space-y-1.5"
+                className="rounded-xl border border-slate-300 dark:border-slate-700 bg-card hover:border-amber-500 transition-colors p-3 space-y-1.5"
               >
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-extrabold text-foreground">
+                  <span className="font-bold text-foreground">
                     {tier.label}
                   </span>
-                  <span className="text-amber-700 dark:text-amber-400 font-mono text-[11px] font-bold">
-                    {(tier.multiplier * 100).toFixed(1)}%
+                  <span className="text-amber-700 dark:text-amber-400 font-mono text-[11px] font-semibold">
+                    Indeks {(tier.multiplier * 100).toFixed(1)}%
                   </span>
                 </div>
                 <div className="text-sm font-extrabold font-mono text-foreground">
                   {formatRupiah(pricing.effectivePerGram)}
-                  <span className="text-[11px] font-medium text-muted-foreground">
+                  <span className="text-[11px] font-normal text-muted-foreground">
                     /g
                   </span>
                 </div>
                 <Progress
                   value={efficiencyScore}
-                  className="h-2"
+                  className="h-1.5"
                   indicatorClassName="bg-amber-500"
                 />
-                <div className="text-[11px] font-medium text-muted-foreground truncate">
-                  Total: {formatRupiah(pricing.taxPrice)}
+                <div className="text-[11px] font-mono text-muted-foreground truncate">
+                  Nilai (+PPh): {formatRupiah(pricing.taxPrice)}
                 </div>
               </div>
             );
@@ -297,13 +303,13 @@ export function GoldChart({
         </div>
       </CardContent>
 
-      <CardFooter className="py-3.5 border-t-2 border-slate-200 dark:border-slate-800 bg-secondary/40 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-muted-foreground">
-        <span>Simulasi deterministik internal (+PPh 0.25%)</span>
+      <CardFooter className="py-3 border-t border-slate-200 dark:border-slate-800 bg-secondary/40 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+        <span>Metodologi: Koefisien denominasi deterministik &amp; PPh Pasal 22 (0,25%)</span>
         <Link
           href="/calculator?tab=gold"
-          className="inline-flex items-center gap-1 font-extrabold text-primary hover:underline"
+          className="inline-flex items-center gap-1 font-bold text-primary hover:underline"
         >
-          <span>Lihat Tabel Lengkap 0.5g–1000g</span>
+          <span>Matriks Lengkap 0,5g–1000g</span>
           <ArrowUpRight className="w-3.5 h-3.5" />
         </Link>
       </CardFooter>

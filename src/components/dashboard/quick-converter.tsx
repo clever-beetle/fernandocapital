@@ -11,7 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ArrowDownUp, Coins } from "lucide-react";
+import { ArrowDownUp, Calculator } from "lucide-react";
 import {
   formatRibuanInput,
   parseRibuanInput,
@@ -81,9 +81,9 @@ export function QuickConverter({
     const grVal = idrVal / effectivePrice;
     const withTax = idrVal * 1.0025;
     toast.success(
-      `Estimasi Emas Fisik: ${grVal.toFixed(3).replace(".", ",")} gram`,
+      `Estimasi Kuantitas Emas Fisik: ${grVal.toFixed(3).replace(".", ",")} gram`,
       {
-        description: `Harga termasuk PPh 0.25%: Rp ${formatRibuanInput(
+        description: `Nilai transaksi termasuk PPh Pasal 22 (0,25%): Rp ${formatRibuanInput(
           Math.round(withTax),
           true
         )}`,
@@ -92,24 +92,24 @@ export function QuickConverter({
   };
 
   return (
-    <Card className="border-2 border-slate-300 dark:border-slate-700 bg-card shadow-sm overflow-hidden">
-      <CardHeader className="pb-3 bg-slate-900 text-white border-b-2 border-slate-800">
+    <Card className="border border-slate-300 dark:border-slate-700 bg-card shadow-sm overflow-hidden">
+      <CardHeader className="pb-3 bg-[#0B1120] text-white border-b border-slate-800">
         <div className="flex items-center gap-2">
-          <span className="p-1.5 rounded-lg bg-amber-500 text-slate-950">
-            <Coins className="w-4 h-4" />
+          <span className="p-1.5 rounded-lg bg-blue-600 text-white">
+            <Calculator className="w-3.5 h-3.5" />
           </span>
-          <CardTitle className="text-base sm:text-lg font-extrabold text-white">
-            Konversi Cepat Rupiah ↔ Emas
+          <CardTitle className="text-sm sm:text-base font-extrabold text-white">
+            Kalkulator Alokasi &amp; Konversi Emas
           </CardTitle>
         </div>
-        <CardDescription className="text-xs text-slate-300">
+        <CardDescription className="text-[11px] text-slate-300">
           Simulasi &amp; Estimasi Referensi Internal — Bukan Daftar Harga Resmi PT Antam Tbk.
         </CardDescription>
       </CardHeader>
-      <CardContent className="pt-5 space-y-4">
+      <CardContent className="pt-4 space-y-3.5">
         <div className="space-y-1.5">
-          <Label htmlFor="quick-conv-ref-1g" className="text-xs font-bold text-foreground">
-            1. Harga Emas 1 Gram Saat Ini (Rp)
+          <Label htmlFor="quick-conv-ref-1g" className="text-xs font-semibold text-foreground">
+            Harga Referensi Dasar 1 Gram (IDR)
           </Label>
           <Input
             id="quick-conv-ref-1g"
@@ -117,21 +117,21 @@ export function QuickConverter({
             inputMode="decimal"
             value={refPriceText}
             onChange={(e) => handleRefPriceChange(e.target.value)}
-            className="auto-ribuan h-11 border-2 border-slate-300 dark:border-slate-600 bg-background font-mono text-base font-extrabold"
+            className="auto-ribuan h-10 border border-slate-300 dark:border-slate-600 bg-background font-mono text-sm font-bold"
             placeholder="2.725.000"
           />
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-xs font-bold text-foreground">
-            2. Jumlah Uang Rupiah Anda (Rp)
+          <Label className="text-xs font-semibold text-foreground">
+            Nilai Alokasi Modal (IDR)
           </Label>
           <Input
             type="text"
             inputMode="decimal"
             value={idrText}
             onChange={(e) => handleIdrChange(e.target.value)}
-            className="auto-ribuan h-11 border-2 border-slate-300 dark:border-slate-600 bg-background font-mono text-base font-extrabold"
+            className="auto-ribuan h-10 border border-slate-300 dark:border-slate-600 bg-background font-mono text-sm font-bold"
             placeholder="10.000.000"
           />
         </div>
@@ -142,16 +142,16 @@ export function QuickConverter({
             variant="outline"
             size="icon-sm"
             onClick={handleSwapDirection}
-            title="Hitung ulang konversi"
-            className="rounded-full border-2 border-slate-300 dark:border-slate-600"
+            title="Sinkronkan ulang konversi"
+            className="rounded-full border border-slate-300 dark:border-slate-600"
           >
-            <ArrowDownUp className="h-4 w-4 text-foreground" />
+            <ArrowDownUp className="h-3.5 w-3.5 text-foreground" />
           </Button>
         </div>
 
-        <div className="rounded-xl border-2 border-amber-500 bg-amber-500/10 p-3.5 space-y-1.5">
-          <Label className="text-xs font-extrabold text-amber-900 dark:text-amber-300">
-            Hasil Estimasi Emas Fisik (Gram)
+        <div className="rounded-xl border border-amber-500/70 bg-amber-500/10 p-3 space-y-1">
+          <Label className="text-xs font-bold text-amber-900 dark:text-amber-300">
+            Estimasi Kuantitas Emas Fisik (Gram)
           </Label>
           <div className="relative">
             <Input
@@ -159,10 +159,10 @@ export function QuickConverter({
               inputMode="decimal"
               value={gramText}
               onChange={(e) => handleGramChange(e.target.value)}
-              className="auto-ribuan h-11 pr-14 border-2 border-amber-500/60 bg-card font-mono text-lg font-extrabold text-foreground"
+              className="auto-ribuan h-10 pr-14 border border-amber-500/60 bg-card font-mono text-base font-extrabold text-foreground"
               placeholder="3,67"
             />
-            <span className="absolute right-3.5 top-1/2 -translate-y-1/2 font-bold text-foreground text-xs">
+            <span className="absolute right-3 top-1/2 -translate-y-1/2 font-mono font-bold text-muted-foreground text-xs">
               gram
             </span>
           </div>
@@ -171,9 +171,9 @@ export function QuickConverter({
         <Button
           type="button"
           onClick={handleCalculateSummary}
-          className="w-full h-11 font-extrabold bg-[#0B1120] hover:bg-slate-800 text-white dark:bg-amber-500 dark:hover:bg-amber-400 dark:text-slate-950"
+          className="w-full h-10 text-xs font-bold uppercase tracking-wider bg-[#0B1120] hover:bg-slate-800 text-white dark:bg-blue-600 dark:hover:bg-blue-500"
         >
-          Tampilkan Total + Pajak PPh 0.25%
+          Hitung Nilai Termasuk PPh 22 (0,25%)
         </Button>
       </CardContent>
     </Card>

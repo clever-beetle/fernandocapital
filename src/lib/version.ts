@@ -20,9 +20,9 @@ export interface VersionInfo {
   history: ReleaseHistoryItem[];
 }
 
-export const _BASE_VERSION = "2.1.0";
+export const _BASE_VERSION = "2.2.0";
 export const _BASE_RELEASE_DATE = "2026-11-28";
-export const _BASE_CODENAME = "Tata Letak Kontras Tinggi 3-Bagian yang Jelas & Mudah Dipahami";
+export const _BASE_CODENAME = "Arsitektur Terminal Eksekutif 5 Pilar, Restorasi Fitur Lengkap & Diksi Institusional";
 export const _PUBLIC_CODENAME = "Rilis Stabil • Pembaruan Otomatis Aktif";
 
 const _BULAN_ID = [
@@ -42,6 +42,16 @@ const _BULAN_ID = [
 ];
 
 export const _BASE_RELEASE_HISTORY: ReleaseHistoryItem[] = [
+  {
+    version: "2.2.0",
+    date_id: "28 November 2026",
+    title: "Arsitektur Terminal Eksekutif 5 Pilar, Restorasi Fitur Lengkap & Diksi Institusional",
+    highlights: [
+      "Merombak menyeluruh seluruh diksi, terminologi, dan struktur kalimat menggunakan standar bahasa riset finansial institusional sambil mempertahankan palet warna kontras tinggi.",
+      "Mengembalikan seluruh fitur ekosistem secara utuh: Matriks Arsitektur 5 Pilar, Panel Telemetri Basis Data Neon PostgreSQL, 6 Rasio Lengkap Emiten beserta Matriks Komparatif 5 Emiten, Transmisi Makro Lintas Aset (Pilar 03), Metodologi Kuantitatif (Pilar 05), serta 5 Subsistem Otomatis (70/30).",
+      "Menambahkan navigasi dua tingkat (Two-Tier Executive Header), Matriks Registri Indikator Makroekonomi yang transparan, serta Footer institusional lengkap.",
+    ],
+  },
   {
     version: "2.1.0",
     date_id: "28 November 2026",

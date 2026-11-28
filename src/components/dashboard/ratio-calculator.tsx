@@ -162,11 +162,11 @@ export function RatioCalculator({ liveAntamPrice = DEFAULT_ANTAM_1G_IDR }: { liv
       {/* 5-Tool Selector Navigation */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
         {[
-          { id: "valuation" as ToolTab, label: "01. Stock Valuation", icon: Scale },
-          { id: "ratios" as ToolTab, label: "02. Financial Ratios", icon: Calculator },
-          { id: "compound" as ToolTab, label: "03. Compound Interest", icon: TrendingUp },
-          { id: "gold" as ToolTab, label: "04. Gold Reference", icon: Coins },
-          { id: "comparison" as ToolTab, label: "05. Company Comparison", icon: Layers },
+          { id: "valuation" as ToolTab, label: "01. Valuasi Nilai Intrinsik", icon: Scale },
+          { id: "ratios" as ToolTab, label: "02. Evaluator Rasio Keuangan", icon: Calculator },
+          { id: "compound" as ToolTab, label: "03. Proyeksi Bunga Majemuk", icon: TrendingUp },
+          { id: "gold" as ToolTab, label: "04. Matriks Emas Fisik", icon: Coins },
+          { id: "comparison" as ToolTab, label: "05. Komparasi Dua Emiten", icon: Layers },
         ].map((t) => {
           const Icon = t.icon;
           const isActive = activeTab === t.id;
@@ -175,10 +175,10 @@ export function RatioCalculator({ liveAntamPrice = DEFAULT_ANTAM_1G_IDR }: { liv
               key={t.id}
               type="button"
               onClick={() => setActiveTab(t.id)}
-              className={`flex items-center gap-2 rounded-xl border px-3.5 py-3 text-xs font-semibold transition-all text-left ${
+              className={`flex items-center gap-2 rounded-xl border px-3.5 py-3 text-xs font-bold transition-all text-left cursor-pointer ${
                 isActive
-                  ? "border-primary bg-primary text-primary-foreground shadow-xs"
-                  : "border-border bg-card hover:border-primary/50 text-foreground"
+                  ? "border-blue-600 bg-[#0B1120] text-white dark:bg-blue-600 shadow-sm"
+                  : "border-slate-300 dark:border-slate-700 bg-card hover:border-blue-600 text-foreground"
               }`}
             >
               <Icon className="w-4 h-4 shrink-0" />
