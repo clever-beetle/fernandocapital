@@ -49,7 +49,7 @@ export const _BASE_RELEASE_HISTORY: ReleaseHistoryItem[] = [
     highlights: [
       "Merombak tampilan utama menjadi arsitektur kontras tinggi (Dark Command Header & Hero #0B1120 di atas kanvas Slate tegas #EEF2F6 dan kartu putih berbingkai jelas).",
       "Menyusun alur halaman menjadi 3 Bagian bernomor yang langsung mudah dipahami: (01) Cek Nilai Wajar 5 Saham, (02) Konversi Rupiah & Simulator Emas + Kurs ECB, dan (03) 5 Kalkulator Lengkap.",
-      "Menghilangkan kotak indikator kosong (Not Yet Populated) dari layar utama dan merapikannya ke dalam laci rincian teknis yang ringkas.",
+      "Menyempurnakan kontras ikon sakelar mode terang/gelap pada navigasi utama serta merapikan indikator belum aktif ke laci teknis.",
     ],
   },
   {
