@@ -55,48 +55,50 @@
 }
 
 :root {
-  --background: #F8FAFC;
-  --foreground: #0F172A;
+  /* High-Contrast Crisp Slate Canvas + Pure White Cards + Bold Royal Blue */
+  --background: #EEF2F6;
+  --foreground: #0B1120;
   --card: #FFFFFF;
-  --card-foreground: #0F172A;
+  --card-foreground: #0B1120;
   --popover: #FFFFFF;
-  --popover-foreground: #0F172A;
-  --primary: #2563EB;
+  --popover-foreground: #0B1120;
+  --primary: #1D4ED8;
   --primary-foreground: #FFFFFF;
-  --gold: #F59E0B;
-  --navy: #0F172A;
-  --ivory: #F8FAFC;
-  --graphite: #0F172A;
-  --taupe: #64748B;
-  --silver-mist: #E2E8F0;
-  --secondary: #F1F5F9;
-  --secondary-foreground: #0F172A;
-  --muted: #F1F5F9;
-  --muted-foreground: #64748B;
-  --accent: #EFF6FF;
-  --accent-foreground: #1D4ED8;
+  --gold: #D97706;
+  --navy: #0B1120;
+  --ivory: #FFFFFF;
+  --graphite: #0B1120;
+  --taupe: #475569;
+  --silver-mist: #CBD5E1;
+  --secondary: #E2E8F0;
+  --secondary-foreground: #0B1120;
+  --muted: #E2E8F0;
+  --muted-foreground: #475569;
+  --accent: #DBEAFE;
+  --accent-foreground: #1E40AF;
   --destructive: #DC2626;
-  --border: #E2E8F0;
-  --input: #E2E8F0;
-  --ring: #2563EB;
-  --chart-1: #2563EB;
-  --chart-2: #10B981;
-  --chart-3: #F59E0B;
-  --chart-4: #6366F1;
-  --chart-5: #94A3B8;
+  --border: #CBD5E1;
+  --input: #CBD5E1;
+  --ring: #1D4ED8;
+  --chart-1: #1D4ED8;
+  --chart-2: #059669;
+  --chart-3: #D97706;
+  --chart-4: #4F46E5;
+  --chart-5: #64748B;
   --radius: 0.875rem;
-  --sidebar: #FFFFFF;
-  --sidebar-foreground: #0F172A;
-  --sidebar-primary: #2563EB;
+  --sidebar: #0B1120;
+  --sidebar-foreground: #F8FAFC;
+  --sidebar-primary: #3B82F6;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #F1F5F9;
-  --sidebar-accent-foreground: #0F172A;
-  --sidebar-border: #E2E8F0;
-  --sidebar-ring: #2563EB;
+  --sidebar-accent: #1E293B;
+  --sidebar-accent-foreground: #F8FAFC;
+  --sidebar-border: #1E293B;
+  --sidebar-ring: #3B82F6;
 }
 
 .dark {
-  --background: #070B14;
+  /* High-Contrast Deep Pitch Obsidian + Crisp Elevated Slate-900 Cards */
+  --background: #050811;
   --foreground: #F8FAFC;
   --card: #0F172A;
   --card-foreground: #F8FAFC;
@@ -104,8 +106,8 @@
   --popover-foreground: #F8FAFC;
   --primary: #3B82F6;
   --primary-foreground: #FFFFFF;
-  --gold: #FBBF24;
-  --navy: #070B14;
+  --gold: #F59E0B;
+  --navy: #050811;
   --ivory: #F8FAFC;
   --graphite: #1E293B;
   --taupe: #94A3B8;
@@ -117,21 +119,21 @@
   --accent: #1E3A8A;
   --accent-foreground: #DBEAFE;
   --destructive: #EF4444;
-  --border: #1E293B;
-  --input: #1E293B;
+  --border: #334155;
+  --input: #334155;
   --ring: #3B82F6;
   --chart-1: #3B82F6;
   --chart-2: #34D399;
   --chart-3: #FBBF24;
   --chart-4: #818CF8;
   --chart-5: #F8FAFC;
-  --sidebar: #0F172A;
+  --sidebar: #0B1120;
   --sidebar-foreground: #F8FAFC;
   --sidebar-primary: #3B82F6;
   --sidebar-primary-foreground: #FFFFFF;
   --sidebar-accent: #1E293B;
   --sidebar-accent-foreground: #F8FAFC;
-  --sidebar-border: #1E293B;
+  --sidebar-border: #334155;
   --sidebar-ring: #3B82F6;
 }
 
@@ -140,17 +142,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground antialiased selection:bg-primary/15 selection:text-foreground;
-    background-image:
-      radial-gradient(ellipse 75% 42% at 50% -10%, rgba(37, 99, 235, 0.11), transparent),
-      radial-gradient(ellipse 45% 30% at 88% 8%, rgba(16, 185, 129, 0.08), transparent);
-    background-repeat: no-repeat;
-  }
-  .dark body {
-    background-image:
-      radial-gradient(ellipse 75% 42% at 50% -10%, rgba(59, 130, 246, 0.16), transparent),
-      radial-gradient(ellipse 45% 30% at 88% 8%, rgba(16, 185, 129, 0.10), transparent);
-    background-repeat: no-repeat;
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-foreground;
   }
   html {
     @apply font-sans scroll-smooth;

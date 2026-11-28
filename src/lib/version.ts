@@ -20,9 +20,9 @@ export interface VersionInfo {
   history: ReleaseHistoryItem[];
 }
 
-export const _BASE_VERSION = "2.0.0";
-export const _BASE_RELEASE_DATE = "2026-11-27";
-export const _BASE_CODENAME = "Split Hero Interaktif, Grafik Kurva Emas Live & Visual Fintech v2.0";
+export const _BASE_VERSION = "2.1.0";
+export const _BASE_RELEASE_DATE = "2026-11-28";
+export const _BASE_CODENAME = "Tata Letak Kontras Tinggi 3-Bagian yang Jelas & Mudah Dipahami";
 export const _PUBLIC_CODENAME = "Rilis Stabil • Pembaruan Otomatis Aktif";
 
 const _BULAN_ID = [
@@ -42,6 +42,16 @@ const _BULAN_ID = [
 ];
 
 export const _BASE_RELEASE_HISTORY: ReleaseHistoryItem[] = [
+  {
+    version: "2.1.0",
+    date_id: "28 November 2026",
+    title: "Tata Letak Kontras Tinggi 3-Bagian yang Jelas & Mudah Dipahami",
+    highlights: [
+      "Merombak tampilan utama menjadi arsitektur kontras tinggi (Dark Command Header & Hero #0B1120 di atas kanvas Slate tegas #EEF2F6 dan kartu putih berbingkai jelas).",
+      "Menyusun alur halaman menjadi 3 Bagian bernomor yang langsung mudah dipahami: (01) Cek Nilai Wajar 5 Saham, (02) Konversi Rupiah & Simulator Emas + Kurs ECB, dan (03) 5 Kalkulator Lengkap.",
+      "Menghilangkan kotak indikator kosong (Not Yet Populated) dari layar utama dan merapikannya ke dalam laci rincian teknis yang ringkas.",
+    ],
+  },
   {
     version: "2.0.0",
     date_id: "27 November 2026",
